@@ -1,0 +1,6 @@
+Add your resume as "resume.pdf" in this folder.
+
+The Hero section's "Download Resume" button already links to /resume.pdf,
+so once you add the file here it will work immediately — no code changes needed.
+
+You can delete this text file once resume.pdf is in place.
