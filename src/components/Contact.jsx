@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Mail, Github, Linkedin, Code2, Send } from 'lucide-react'
+import { Mail, Github, Linkedin, Send } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import { profileLinks } from '../data.js'
 
@@ -7,18 +7,20 @@ const links = [
   { label: profileLinks.email, href: `mailto:${profileLinks.email}`, icon: Mail },
   { label: 'GitHub', href: profileLinks.github, icon: Github },
   { label: 'LinkedIn', href: profileLinks.linkedin, icon: Linkedin },
-  { label: 'LeetCode', href: profileLinks.leetcode, icon: Code2 },
 ]
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
-  const [sent, setSent] = useState(false)
+  const [opened, setOpened] = useState(false)
 
-  // Frontend-only for now — wire this up to an email service or backend
-  // endpoint (e.g. Formspree, EmailJS, or your own API route) when ready.
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    setSent(true)
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    const subject = encodeURIComponent(`Portfolio message from ${form.name}`)
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
+    )
+    window.location.href = `mailto:${profileLinks.email}?subject=${subject}&body=${body}`
+    setOpened(true)
   }
 
   return (
@@ -28,8 +30,8 @@ export default function Contact() {
           <p className="font-mono text-accent text-sm mb-3">08 — Contact</p>
           <h2 className="font-display font-semibold text-3xl text-ink mb-6">Let&apos;s talk</h2>
           <p className="text-muted mb-10 max-w-md">
-            Open to internship and full-time opportunities in AI/ML and software engineering.
-            The fastest way to reach me is email.
+            Open to internship opportunities and entry-level roles in software engineering and
+            AI/ML. The fastest way to reach me is email.
           </p>
 
           <ul className="space-y-4">
@@ -49,49 +51,42 @@ export default function Contact() {
               </li>
             ))}
           </ul>
-          <p className="text-xs text-muted mt-4">
-            Replace the LeetCode link above with your actual profile URL.
-          </p>
         </Reveal>
 
         <Reveal delay={0.1}>
           <form onSubmit={handleSubmit} className="space-y-5" aria-label="Contact form">
             <div>
-              <label htmlFor="name" className="block text-sm text-muted mb-2">
-                Name
-              </label>
+              <label htmlFor="contact-name" className="block text-sm text-muted mb-2">Name</label>
               <input
-                id="name"
+                id="contact-name"
                 type="text"
+                autoComplete="name"
                 required
                 value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                onChange={(event) => setForm({ ...form, name: event.target.value })}
                 className="w-full rounded-md bg-surface border border-border px-4 py-3 text-ink text-sm focus:border-accent outline-none"
               />
             </div>
             <div>
-              <label htmlFor="email" className="block text-sm text-muted mb-2">
-                Email
-              </label>
+              <label htmlFor="contact-email" className="block text-sm text-muted mb-2">Email</label>
               <input
-                id="email"
+                id="contact-email"
                 type="email"
+                autoComplete="email"
                 required
                 value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                onChange={(event) => setForm({ ...form, email: event.target.value })}
                 className="w-full rounded-md bg-surface border border-border px-4 py-3 text-ink text-sm focus:border-accent outline-none"
               />
             </div>
             <div>
-              <label htmlFor="message" className="block text-sm text-muted mb-2">
-                Message
-              </label>
+              <label htmlFor="contact-message" className="block text-sm text-muted mb-2">Message</label>
               <textarea
-                id="message"
+                id="contact-message"
                 required
                 rows={4}
                 value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                onChange={(event) => setForm({ ...form, message: event.target.value })}
                 className="w-full rounded-md bg-surface border border-border px-4 py-3 text-ink text-sm focus:border-accent outline-none resize-none"
               />
             </div>
@@ -99,14 +94,17 @@ export default function Contact() {
               type="submit"
               className="inline-flex items-center gap-2 rounded-md bg-accent text-base font-medium px-5 py-3 text-sm hover:bg-accent/90 transition-colors"
             >
-              <Send size={16} /> Send Message
+              <Send size={16} /> Open email app
             </button>
-            {sent && (
-              <p className="text-sm text-accent" role="status">
-                Thanks — this form is frontend-only for now, so connect it to an email service to
-                actually receive messages.
+            {opened && (
+              <p className="text-sm text-muted" role="status">
+                Your email app should open with the message filled in. If it doesn&apos;t, email me
+                directly using the address on this page.
               </p>
             )}
+            <p className="text-xs text-muted">
+              This form opens your default email app; it does not send messages through the website.
+            </p>
           </form>
         </Reveal>
       </div>
