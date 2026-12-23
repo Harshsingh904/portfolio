@@ -34,21 +34,24 @@ function RagPreview() {
   )
 }
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, direction }) {
   const isRag = project.id === 'youtube-rag-assistant'
   return (
     <motion.article
-      initial={{ opacity: 0, x: 32 }}
+      initial={{ opacity: 0, x: direction > 0 ? 90 : -90 }}
       animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -32 }}
+      exit={{ opacity: 0, x: direction > 0 ? -90 : 90 }}
       transition={{ duration: 0.32, ease: 'easeOut' }}
       className="relative overflow-hidden rounded-2xl border border-border bg-surface p-6 sm:p-8 min-h-[440px] flex flex-col"
     >
       <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-accent/[0.06] blur-3xl" />
       <div className="relative flex items-center justify-between gap-3 mb-5">
-        <p className="font-mono text-xs tracking-wider text-accent">
-          {project.featured ? '✦ FEATURED PROJECT' : 'SELECTED PROJECT'}
-        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="font-mono text-xs tracking-wider text-accent">
+            {project.featured ? '✦ FEATURED PROJECT' : 'SELECTED PROJECT'}
+          </p>
+          {project.status && <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 font-mono text-[10px] tracking-wider text-amber-300">{project.status}</span>}
+        </div>
         <span className="font-mono text-[10px] text-muted">{project.tech.slice(0, 2).join(' · ')}</span>
       </div>
 
@@ -87,7 +90,7 @@ function ProjectCard({ project }) {
         {project.demo && (
           <a href={project.demo} target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline transition-colors">
-            <ExternalLink size={16} /> Try the app
+            <ExternalLink size={16} /> Live demo
           </a>
         )}
       </div>
@@ -97,9 +100,11 @@ function ProjectCard({ project }) {
 
 export default function Projects() {
   const [activeIndex, setActiveIndex] = useState(0)
+  const [direction, setDirection] = useState(1)
   const activeProject = projects[activeIndex]
-  const previous = () => setActiveIndex((index) => (index - 1 + projects.length) % projects.length)
-  const next = () => setActiveIndex((index) => (index + 1) % projects.length)
+  const previous = () => { setDirection(-1); setActiveIndex((index) => (index - 1 + projects.length) % projects.length) }
+  const next = () => { setDirection(1); setActiveIndex((index) => (index + 1) % projects.length) }
+  const selectProject = (index) => { setDirection(index > activeIndex ? 1 : -1); setActiveIndex(index) }
 
   return (
     <section id="projects" className="relative overflow-hidden py-24 border-t border-border">
@@ -123,7 +128,7 @@ export default function Projects() {
         <div className="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-5 items-center">
           <div className="min-w-0">
             <AnimatePresence mode="wait">
-              <ProjectCard project={activeProject} key={activeProject.id} />
+              <ProjectCard project={activeProject} direction={direction} key={activeProject.id} />
             </AnimatePresence>
           </div>
           <div className="flex lg:flex-col items-center justify-between lg:justify-center gap-3">
@@ -133,7 +138,7 @@ export default function Projects() {
             </button>
             <div className="flex lg:flex-col gap-2" aria-label="Choose project">
               {projects.map((project, index) => (
-                <button key={project.id} onClick={() => setActiveIndex(index)}
+                <button key={project.id} onClick={() => selectProject(index)}
                   aria-label={`Show ${project.title}`}
                   aria-current={index === activeIndex ? 'true' : undefined}
                   className={`h-2 rounded-full transition-all ${index === activeIndex ? 'w-7 bg-accent' : 'w-2 bg-border hover:bg-muted'}`}
