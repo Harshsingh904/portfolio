@@ -93,3 +93,6 @@ export const education = {
   graduation: 'Expected June 2027',
   cgpa: 'CGPA: 7.25',
 }
+
+// No certifications are listed yet.
+export const certifications = []
