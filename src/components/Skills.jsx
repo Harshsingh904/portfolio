@@ -13,7 +13,7 @@ const badgeVariants = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 border-t border-border bg-surface/40">
+    <section id="skills" className="py-24 border-t border-white/10 bg-[#0d0b0b]">
       <div className="max-w-content mx-auto px-6 md:px-8">
         <Reveal>
           <p className="font-mono text-accent text-sm mb-3">02 — Skills</p>
@@ -37,7 +37,7 @@ export default function Skills() {
                     initial="hidden"
                     whileInView="show"
                     viewport={{ once: true }}
-                    className="text-sm font-mono px-3 py-1.5 rounded-md border border-border text-ink/90 hover:border-accent hover:text-accent transition-colors"
+                    className="text-sm font-mono px-3 py-1.5 rounded-none border border-white/10 text-ink/90 hover:border-accent hover:text-accent transition-colors"
                   >
                     {skill}
                   </motion.span>
