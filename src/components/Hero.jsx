@@ -57,10 +57,6 @@ export default function Hero() {
           <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-accent/20 via-transparent to-signal/20 blur-2xl" />
           <div className="relative rounded-[2rem] border border-border bg-surface/80 p-3 shadow-2xl">
             <img src="/portfolioimg.jpg" alt="Portrait of Harsh Raj" className="w-full aspect-[4/5] object-cover rounded-[1.4rem]" />
-            <div className="absolute bottom-7 left-7 right-7 rounded-xl border border-white/10 bg-base/85 backdrop-blur-xl px-4 py-3">
-              <p className="text-xs font-mono text-accent mb-1">CURRENTLY BUILDING</p>
-              <p className="text-sm font-medium text-ink">YouTube RAG Assistant</p>
-            </div>
           </div>
         </motion.div>
       </div>
