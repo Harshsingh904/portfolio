@@ -24,43 +24,45 @@ function ProjectCard({ project, index }) {
           <p className="font-mono text-accent text-lg font-medium">{project.metricValue}</p>
         </div>
 
-        <ul className="text-sm text-muted space-y-1.5 mb-5 opacity-0 max-h-0 group-hover:opacity-100 group-hover:max-h-40 overflow-hidden transition-all duration-300">
-          {project.details.map((d) => (
-            <li key={d} className="flex gap-2">
-              <span className="text-accent">–</span>
-              <span>{d}</span>
+        <ul className="text-sm text-muted space-y-2 mb-6">
+          {project.details.map((detail) => (
+            <li key={detail} className="flex gap-2">
+              <span className="text-accent shrink-0">↳</span>
+              <span>{detail}</span>
             </li>
           ))}
         </ul>
 
         <div className="flex flex-wrap gap-2 mb-6 mt-auto">
-          {project.tech.map((t) => (
+          {project.tech.map((tech) => (
             <span
-              key={t}
+              key={tech}
               className="text-xs font-mono px-2.5 py-1 rounded border border-border text-muted"
             >
-              {t}
+              {tech}
             </span>
           ))}
         </div>
 
-        <div className="flex items-center gap-3 pt-4 border-t border-border">
+        <div className="flex items-center gap-4 pt-4 border-t border-border">
           <a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-accent transition-colors"
           >
-            <Github size={16} /> GitHub
+            <Github size={16} /> Source code
           </a>
-          <a
-            href={project.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-accent transition-colors"
-          >
-            <ExternalLink size={16} /> Live Demo
-          </a>
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-accent transition-colors"
+            >
+              <ExternalLink size={16} /> Live demo
+            </a>
+          )}
         </div>
       </motion.article>
     </Reveal>
@@ -75,21 +77,16 @@ export default function Projects() {
           <p className="font-mono text-accent text-sm mb-3">03 — Projects</p>
           <h2 className="font-display font-semibold text-3xl text-ink mb-4">Selected work</h2>
           <p className="text-muted max-w-2xl mb-14">
-            Three projects covering computer vision, tabular deep learning, and recommendation
-            systems — each shipped as a working app, not just a notebook.
+            A selection of applied machine learning projects, from model development and evaluation
+            to interfaces that make the results easier to explore.
           </p>
         </Reveal>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} />
+          {projects.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
-
-        <p className="text-xs text-muted mt-8">
-          GitHub links above point to the profile placeholder — replace each with the project&apos;s
-          actual repository URL. Live Demo links are placeholders until you deploy each app.
-        </p>
       </div>
     </section>
   )
