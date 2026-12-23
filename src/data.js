@@ -44,6 +44,22 @@ export const projects = [
     demo: 'https://youtube-rag-assistant-pi.vercel.app',
   },
   {
+    id: 'invoice-intelligence-portal',
+    title: 'Invoice Intelligence Portal',
+    eyebrow: 'MACHINE LEARNING · TABULAR REGRESSION',
+    description: 'A freight-cost prediction system that benchmarks vendor invoice shipping charges against historical purchasing data to help flag unusual costs.',
+    tech: ['Python', 'Pandas', 'Scikit-learn', 'Gradient Boosting', 'SQLite', 'Streamlit'],
+    metricLabel: 'Model performance',
+    metricValue: 'R² 0.987 · MAE $21.86',
+    details: [
+      'Processed and joined 5,500+ vendor invoices with purchase-order data',
+      'Engineered shipment complexity, timing, and vendor-history features',
+      'Compared regression models and selected Gradient Boosting for freight prediction',
+    ],
+    github: 'https://github.com/Harshsingh904/invoice-intelligence-portal',
+    demo: '',
+  },
+  {
     id: 'crop-disease-detection',
     title: 'Crop Disease Detection Using Deep Learning',
     description: 'A Streamlit app that identifies plant leaf diseases using transfer learning and image classification.',
