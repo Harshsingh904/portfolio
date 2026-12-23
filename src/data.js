@@ -14,7 +14,7 @@ export const profileLinks = {
   github: 'https://github.com/Harshsingh904',
   linkedin: 'https://www.linkedin.com/in/harsh-singh-ba3463311',
   email: 'hardieeharsh1212144@gmail.com',
-  resume: '/Harsh_Raj_Resume_Optimized.pdf',
+  resume: '/resume.pdf',
 }
 
 export const skillGroups = [
