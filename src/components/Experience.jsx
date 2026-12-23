@@ -4,7 +4,7 @@ import { experience } from '../data.js'
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 border-t border-border bg-surface/40">
+    <section id="experience" className="py-24 border-t border-white/10 bg-[#0d0b0b]">
       <div className="max-w-content mx-auto px-6 md:px-8">
         <Reveal>
           <p className="font-mono text-accent text-sm mb-3">04 — Experience</p>
@@ -14,8 +14,8 @@ export default function Experience() {
         <div className="space-y-6">
           {experience.map((item, i) => (
             <Reveal key={item.role} delay={i * 0.08}>
-              <div className="rounded-xl border border-border bg-surface p-7 flex flex-col sm:flex-row gap-6">
-                <div className="w-11 h-11 rounded-lg bg-surface-raised border border-border flex items-center justify-center shrink-0 text-accent">
+              <div className="rounded-none border border-white/10 bg-surface p-7 flex flex-col sm:flex-row gap-6">
+                <div className="w-11 h-11 rounded-none bg-surface-raised border border-white/10 flex items-center justify-center shrink-0 text-accent">
                   <Briefcase size={20} />
                 </div>
                 <div>
