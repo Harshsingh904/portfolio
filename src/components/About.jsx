@@ -2,7 +2,7 @@ import Reveal from './Reveal.jsx'
 
 export default function About() {
   return (
-    <section id="about" className="py-24 border-t border-border">
+    <section id="about" className="py-24 border-t border-white/10">
       <div className="max-w-content mx-auto px-6 md:px-8 grid md:grid-cols-[0.9fr_1.1fr] gap-12">
         <Reveal>
           <p className="font-mono text-accent text-sm mb-3">01 — About</p>
