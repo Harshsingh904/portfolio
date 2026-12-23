@@ -28,6 +28,7 @@ export const projects = [
   {
     id: 'youtube-rag-assistant',
     featured: true,
+    status: 'CURRENTLY BUILDING',
     title: 'YouTube RAG Assistant',
     eyebrow: 'AI ENGINEERING · RETRIEVAL AUGMENTED GENERATION',
     description: 'A lecture assistant that searches YouTube transcripts, answers DSA questions using relevant context, and links you to the exact moment in a video.',
