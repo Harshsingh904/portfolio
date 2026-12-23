@@ -25,17 +25,19 @@ export default function Education() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.1}>
-          <p className="font-mono text-accent text-sm mb-3">06 — Certifications</p>
-          <ul className="rounded-xl border border-border bg-surface divide-y divide-border">
-            {certifications.map((c) => (
-              <li key={c.name} className="p-5 flex items-center justify-between gap-4">
-                <span className="text-sm text-ink">{c.name}</span>
-                <span className="text-xs font-mono text-muted">{c.issuer}</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        {certifications.length > 0 && (
+          <Reveal delay={0.1}>
+            <p className="font-mono text-accent text-sm mb-3">06 — Certifications</p>
+            <ul className="rounded-xl border border-border bg-surface divide-y divide-border">
+              {certifications.map((c) => (
+                <li key={c.name} className="p-5 flex items-center justify-between gap-4">
+                  <span className="text-sm text-ink">{c.name}</span>
+                  <span className="text-xs font-mono text-muted">{c.issuer}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
       </div>
     </section>
   )
