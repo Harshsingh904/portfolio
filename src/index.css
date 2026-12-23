@@ -4,10 +4,19 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   @apply bg-base text-ink font-body antialiased;
+  background-image: radial-gradient(ellipse at 50% -20%, rgba(94, 234, 212, 0.055), transparent 42%);
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #5EEAD4 5%, #8B7CF6 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 ::selection {
@@ -24,12 +33,8 @@ textarea:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -37,14 +42,11 @@ textarea:focus-visible {
   }
 }
 
-/* Thin scrollbar to match the dark, technical theme */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: theme('colors.base');
-}
+/* Minimal scrollbar for the dark interface */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: theme('colors.base'); }
 ::-webkit-scrollbar-thumb {
   background: theme('colors.border');
   border-radius: 6px;
 }
+::-webkit-scrollbar-thumb:hover { background: theme('colors.muted'); }
