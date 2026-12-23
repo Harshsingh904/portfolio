@@ -6,10 +6,10 @@ import { projects } from '../data.js'
 
 function RagPreview() {
   return (
-    <div className="relative overflow-hidden rounded-xl border border-accent/20 bg-[#0c1420] p-5 sm:p-6 mb-7">
+    <div className="relative overflow-hidden rounded-xl border border-red-500/25 bg-[#100b0b] p-5 sm:p-6 mb-7">
       <div className="flex items-center justify-between mb-5">
-        <span className="font-mono text-[10px] tracking-[0.2em] text-accent">HOW IT WORKS</span>
-        <span className="flex items-center gap-2 text-[10px] font-mono text-emerald-300"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> RAG PIPELINE</span>
+        <span className="font-mono text-[10px] tracking-[0.2em] text-red-300">HOW IT WORKS</span>
+        <span className="flex items-center gap-2 text-[10px] font-mono text-red-300"><span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" /> RAG PIPELINE</span>
       </div>
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {[
@@ -18,11 +18,11 @@ function RagPreview() {
           { icon: BrainCircuit, title: 'AI answer', note: 'Grounded response' },
         ].map(({ icon: Icon, title, note }, index) => (
           <div key={title} className="relative rounded-lg border border-white/10 bg-white/[0.03] p-3 text-center">
-            <div className="mx-auto mb-2 grid h-9 w-9 place-items-center rounded-lg bg-accent/10 text-accent">
+            <div className="mx-auto mb-2 grid h-9 w-9 place-items-center rounded-lg bg-red-500/10 text-accent">
               <Icon size={17} />
             </div>
-            <p className="text-xs font-semibold text-slate-100">{title}</p>
-            <p className="mt-1 text-[10px] leading-snug text-slate-400">{note}</p>
+            <p className="text-xs font-semibold text-stone-100">{title}</p>
+            <p className="mt-1 text-[10px] leading-snug text-stone-400">{note}</p>
             {index < 2 && <span className="absolute -right-2.5 top-1/2 z-10 hidden -translate-y-1/2 text-accent sm:block">›</span>}
           </div>
         ))}
