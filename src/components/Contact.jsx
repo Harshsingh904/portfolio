@@ -24,7 +24,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-24 border-t border-border">
+    <section id="contact" className="py-24 border-t border-white/10">
       <div className="max-w-content mx-auto px-6 md:px-8 grid md:grid-cols-2 gap-14">
         <Reveal>
           <p className="font-mono text-accent text-sm mb-3">08 — Contact</p>
@@ -43,7 +43,7 @@ export default function Contact() {
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   className="inline-flex items-center gap-3 text-ink hover:text-accent transition-colors"
                 >
-                  <span className="w-9 h-9 rounded-md border border-border flex items-center justify-center">
+                  <span className="w-9 h-9 rounded-none border border-white/10 flex items-center justify-center">
                     <Icon size={16} />
                   </span>
                   {label}
@@ -64,7 +64,7 @@ export default function Contact() {
                 required
                 value={form.name}
                 onChange={(event) => setForm({ ...form, name: event.target.value })}
-                className="w-full rounded-md bg-surface border border-border px-4 py-3 text-ink text-sm focus:border-accent outline-none"
+                className="w-full rounded-none bg-surface border border-white/10 px-4 py-3 text-ink text-sm focus:border-accent outline-none"
               />
             </div>
             <div>
@@ -76,7 +76,7 @@ export default function Contact() {
                 required
                 value={form.email}
                 onChange={(event) => setForm({ ...form, email: event.target.value })}
-                className="w-full rounded-md bg-surface border border-border px-4 py-3 text-ink text-sm focus:border-accent outline-none"
+                className="w-full rounded-none bg-surface border border-white/10 px-4 py-3 text-ink text-sm focus:border-accent outline-none"
               />
             </div>
             <div>
@@ -87,12 +87,12 @@ export default function Contact() {
                 rows={4}
                 value={form.message}
                 onChange={(event) => setForm({ ...form, message: event.target.value })}
-                className="w-full rounded-md bg-surface border border-border px-4 py-3 text-ink text-sm focus:border-accent outline-none resize-none"
+                className="w-full rounded-none bg-surface border border-white/10 px-4 py-3 text-ink text-sm focus:border-accent outline-none resize-none"
               />
             </div>
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-md bg-accent text-base font-medium px-5 py-3 text-sm hover:bg-accent/90 transition-colors"
+              className="inline-flex items-center gap-2 rounded-none bg-accent text-base font-medium px-5 py-3 text-sm hover:bg-accent/90 transition-colors"
             >
               <Send size={16} /> Open email app
             </button>
