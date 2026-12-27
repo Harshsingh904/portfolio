@@ -11,9 +11,9 @@ import Footer from './components/Footer.jsx'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-base text-ink">
+    <div className="min-h-screen overflow-x-clip bg-base text-ink">
       <Navbar />
-      <main>
+      <main className="relative">
         <Hero />
         <About />
         <Skills />
