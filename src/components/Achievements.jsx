@@ -17,7 +17,7 @@ export default function Achievements() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {achievements.map((a, i) => (
             <Reveal key={a.label} delay={i * .08}>
-              <motionCard value={a.value} label={a.label} />
+              <MotionCard value={a.value} label={a.label} />
             </Reveal>
           ))}
         </div>
@@ -48,7 +48,7 @@ export default function Achievements() {
   )
 }
 
-function motionCard({ value, label }) {
+function MotionCard({ value, label }) {
   return (
     <div className="group h-full border border-white/10 bg-black/30 p-6 transition duration-300 hover:-translate-y-1 hover:border-red-500/50 hover:bg-red-500/[.04]">
       <p className="mb-2 font-mono text-2xl font-medium text-accent">{value}</p>
