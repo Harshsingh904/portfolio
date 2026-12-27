@@ -22,7 +22,7 @@ main > section {
   min-height: 100svh;
   scroll-snap-align: start;
   scroll-margin-top: 4.5rem;
-  display: flex;
+  display: grid;
   align-items: center;
   isolation: isolate;
 }
